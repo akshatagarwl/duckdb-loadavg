@@ -1,0 +1,23 @@
+# name: test/sql/loadavg.test
+# description: load_average returns one row with the 1, 5 and 15 minute load averages
+# group: [sql]
+
+require loadavg
+
+query I
+SELECT count(*) FROM load_average();
+----
+1
+
+query I
+SELECT load_1m >= 0 AND load_5m >= 0 AND load_15m >= 0 FROM load_average();
+----
+true
+
+statement ok
+SET enable_external_access = false;
+
+statement error
+SELECT * FROM load_average();
+----
+enable_external_access is false
